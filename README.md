@@ -20,6 +20,26 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Pond 1 (`/currents`)
+
+`public/currents/` is a static export from the Alef repo. Do not edit it by hand. `next.config.js` serves it at `/currents`; that path is baked into the export, so changing it means a re-export.
+
+To update the page:
+
+1. To change the show, rebake it in the Alef repo and commit the result there:
+
+   ```bash
+   pnpm exec tsx bin/bakeShow.ts --from <user docs dir> --library pond --out apps/native/assets/currents/baked/pond.json
+   ```
+
+2. Export and copy, from this repo (the Alef checkout needs `pnpm install` first):
+
+   ```bash
+   scripts/syncPond.sh <alef checkout>
+   ```
+
+3. Commit `public/currents/`. Each export adds its changed files to this repo's history.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
