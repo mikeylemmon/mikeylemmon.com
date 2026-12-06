@@ -15,7 +15,10 @@ html, body { background-color: #000; }
 	background: #000; color: #c9c4b8; font: 16px/1.5 system-ui, sans-serif; text-align: center;
 }
 .pond-note[hidden] { display: none; }
-</style><style id="react-native-stylesheet">[stylesheet-group="0"]{}
+/* ALEF-265 ?kiosk=1: no cursor, and none of the menu's text the export renders */
+html.kiosk, html.kiosk * { cursor: none !important; }
+html.kiosk #pond-menu { display: none; }
+</style><script>if (/[?&]kiosk=1(&|$)/.test(location.search)) document.documentElement.classList.add('kiosk');</script><style id="react-native-stylesheet">[stylesheet-group="0"]{}
 body{margin:0;}
 button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0;}
 html{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,0);}
@@ -50,6 +53,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 .r-4a18lf{border-bottom-color:rgba(255,0,0,1.00);border-left-color:rgba(255,0,0,1.00);border-right-color:rgba(255,0,0,1.00);border-top-color:rgba(255,0,0,1.00);}
 .r-4qtqp9{display:inline-block;}
 .r-60ke3l{border-bottom-color:rgba(0,128,0,1.00);border-left-color:rgba(0,128,0,1.00);border-right-color:rgba(0,128,0,1.00);border-top-color:rgba(0,128,0,1.00);}
+.r-6413gk{display:grid;}
 .r-6t2glc{border-bottom-left-radius:40px;border-bottom-right-radius:40px;border-top-left-radius:40px;border-top-right-radius:40px;}
 .r-9x6qib{border-bottom-color:rgba(204,214,221,1.00);border-left-color:rgba(204,214,221,1.00);border-right-color:rgba(204,214,221,1.00);border-top-color:rgba(204,214,221,1.00);}
 .r-crgep1{margin:0px;}
@@ -89,7 +93,6 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 .r-u9wvl5{padding-left:20px;padding-right:20px;}
 .r-ugi1tw{padding-left:5%;padding-right:5%;}
 .r-w7s2jr{padding-bottom:16px;padding-top:16px;}
-.r-xjggfu{padding-bottom:3px;padding-top:3px;}
 .r-ytbthy{padding-bottom:10px;padding-top:10px;}
 [stylesheet-group="2.2"]{}
 .r-10s2tm5{left:0%;}
@@ -243,6 +246,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 .r-1wbh5a2{flex-shrink:1;}
 .r-1wtj0ep{justify-content:space-between;}
 .r-1wyyakw{z-index:-1;}
+.r-1x2o8n7{grid-row-start:1;}
 .r-1xcajam{position:fixed;}
 .r-1xnzce8{-moz-user-select:text;-webkit-user-select:text;user-select:text;}
 .r-1xpsq9i{box-shadow:0px 3px 3px rgba(0, 0, 0, 0.33);}
@@ -293,6 +297,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 .r-bv2aro{padding-left:env(safe-area-inset-left);}
 .r-c68hjy{color:rgba(161,161,161,1.00);}
 .r-cpa5s6{scroll-snap-align:start;}
+.r-cphmhf{grid-column-start:1;}
 .r-cqee49{color:rgba(0,0,0,1.00);}
 .r-dkge59{background-color:rgba(170,184,194,1.00);}
 .r-dnmrzs{max-width:100%;}
@@ -387,5 +392,5 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 	if (!navigator.gpu) return show();
 	navigator.gpu.requestAdapter().then(function (a) { if (!a) show(); }, show);
 })();
-</script><div id="root"><div class="css-g5y9jx r-13awgt0"></div></div><script src="/currents/_expo/static/js/web/entry-da1cbeb3708186ff1fe2677a21fbf3ca.js" defer></script>
+</script><div id="root"><div class="css-g5y9jx r-13awgt0"></div></div><script src="/currents/_expo/static/js/web/entry-dd8c487c2798338ad912e83e199bb9ef.js" defer></script>
 </body></html>
