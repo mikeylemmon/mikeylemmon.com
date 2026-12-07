@@ -44,12 +44,19 @@ const AboutMe: FC<Props> = () => {
 			<div className={textContentWrap}>
 				<Term className={textContentTerm} noLinks>
 					<p className={pStyle}>
-						{"I'm"} an artist and engineer based in Aotearoa New Zealand. My latest project is{' '}
+						{"I'm"} an artist and engineer, currently on the Oaxacan coast in Mexico. My latest
+						project is{' '}
+						<a className={link} href='/currents' target='_blank' rel='noreferrer'>
+							Pond 1
+						</a>{' '}
+						(2026), an interactive projection installation that looks into a pond from underwater,
+						which {"I've"} submitted to CURRENTS 2027. {"There's"} also{' '}
 						<a className={link} href='https://thrivestone.com' target='_blank' rel='noreferrer'>
 							Thrivestone
-						</a>
-						, camera app for interacting with what I rather brazenly refer to as digital wildlife,
-						along with some pretty sweet apparel I&apos;ve been designing with it.
+						</a>{' '}
+						(formerly El Alef), a camera app for interacting with what I rather brazenly refer to
+						as digital wildlife, along with some pretty sweet apparel I&apos;ve been designing
+						with it.
 					</p>
 
 					<p className={pStyle}>
@@ -88,9 +95,10 @@ const AboutMe: FC<Props> = () => {
 							rel='noreferrer'
 						>
 							GNARBOX
-						</a>
-						. Somewhere in there I managed to get a Bachelors of Music in Composition from the New
-						Zealand School of Music &mdash; Te Kōkī.
+						</a>{' '}
+						(2015&ndash;2021). Since 2021 {"I've"} been the CTO at Studio Momo. Somewhere in there
+						I managed to get a Bachelors of Music in Composition from the New Zealand School of
+						Music &mdash; Te Kōkī, completed in 2021.
 					</p>
 
 					<p className={pStyle}>
