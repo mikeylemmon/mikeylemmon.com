@@ -91,9 +91,8 @@ const AboutMe: FC<Props> = () => {
 						>
 							GNARBOX
 						</a>{' '}
-						(2015&ndash;2021). Since 2021 {"I've"} been the CTO at Studio Momo. Somewhere in there
-						I managed to get a Bachelors of Music in Composition from Te Kōkī New Zealand School
-						of Music, completed in 2021.
+						(2015&ndash;2021). Somewhere in there I managed to get a Bachelors of Music in
+						Composition from Te Kōkī New Zealand School of Music, completed in 2021.
 					</p>
 
 					<p className={pStyle}>
