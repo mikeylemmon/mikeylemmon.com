@@ -1,7 +1,6 @@
 'use client'
 import { FC, MutableRefObject, useEffect, useRef, useState } from 'react'
 import Term, { Line } from '@/features/term/Term'
-import { TermAction } from '@/features/term/TermLink'
 import { textContentPage, textContentWrap, textContentTerm } from '@/features/core/appStyles'
 import { linkForPath, relativeLinks } from './links'
 import { useApp } from '@/features/core/AppProvider'
@@ -33,33 +32,11 @@ const Poem: FC<Props> = ({ lines, nextTitle, progress, small }) => {
 				},
 				{ speed: 24 },
 				`> menu '${page.title}'`,
-				() =>
-					term.setLinks(
-						...relativeLinks(location.pathname, { nextTitle }),
-						<TermAction
-							key='link-play'
-							onClick={() => {
-								setPlay(true)
-								term.setLinks(...relativeLinks(location.pathname, { nextTitle }))
-								term.typeLines([
-									[{ speed: 24 }, `> play '${page.title}'`],
-									progress,
-									[
-										() =>
-											term.setLinks(
-												...relativeLinks(location.pathname, {
-													nextTitle,
-													ended: true,
-												}),
-											),
-									],
-								])
-							}}
-						>
-							Play {`"${page.title}"`}
-						</TermAction>,
-					),
+				() => term.setLinks(...relativeLinks(location.pathname, { nextTitle })),
 			],
+			[() => setPlay(true), { speed: 24 }, `> play '${page.title}'`],
+			progress,
+			[() => term.setLinks(...relativeLinks(location.pathname, { nextTitle, ended: true }))],
 		])
 		return () => term.stop()
 		// eslint-disable-next-line react-hooks/exhaustive-deps
