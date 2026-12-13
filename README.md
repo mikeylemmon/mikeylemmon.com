@@ -20,9 +20,9 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
-## Pond 1 (`/currents`)
+## Pond 1 (`/currents` and `/pond-1`)
 
-`public/currents/` is a static export from the Alef repo. Do not edit it by hand. `next.config.js` serves it at `/currents`; that path is baked into the export, so changing it means a re-export.
+`public/currents/` and `public/pond-1/` are static exports from the Alef repo. Do not edit them by hand. `/currents` is the Currents submission's page, exported from Alef's `currents` branch. `/pond-1` is the Pond's own line from v2, exported from `pond-1`. `next.config.js` serves both (`POND_PAGES`); the path is baked into each export, so changing it means a re-export.
 
 To update the page:
 
@@ -35,10 +35,10 @@ To update the page:
 2. Export and copy, from this repo (the Alef checkout needs `pnpm install` first):
 
    ```bash
-   scripts/syncPond.sh <alef checkout>
+   scripts/syncPond.sh <alef checkout> [currents | pond-1]
    ```
 
-3. Commit `public/currents/`. Each export adds its changed files to this repo's history.
+3. Commit `public/<page>/`. Each export adds its changed files to this repo's history.
 
 ## Learn More
 

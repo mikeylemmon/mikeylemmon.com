@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Replaces public/currents/ (served at /currents) with a Pond 1 static export.
+# Replaces public/<page>/ (served at /<page>) with a Pond static export built for that base. <page> is
+# currents (the Currents submission's, from Alef's `currents` branch; the default) or pond-1 (from `pond-1`).
 #
-#   scripts/syncPond.sh <alef checkout>   export from it, then copy
-#   scripts/syncPond.sh <dist dir>        copy an export made already
+#   scripts/syncPond.sh <alef checkout> [page]   export from it, then copy
+#   scripts/syncPond.sh <dist dir> [page]        copy an export made already
 set -euo pipefail
 
 src=$(cd "${1:?usage: syncPond.sh <alef checkout | dist dir>}" && pwd)
-dest=$(cd "$(dirname "$0")/.." && pwd)/public/currents
+page=${2:-currents}
+case $page in currents | pond-1) ;; *) echo "page '$page': currents or pond-1" >&2; exit 1 ;; esac
+dest=$(cd "$(dirname "$0")/.." && pwd)/public/$page
 
 if [[ -f $src/apps/native/app.config.js ]]; then
 	dist=$(mktemp -d)
@@ -19,8 +22,9 @@ else
 fi
 
 # an export made without EXPO_PUBLIC_ALEF_SITE=pond is the dev app, and must not be published
-if ! grep -q 'src="/currents/_expo/' "$dist/index.html"; then
-	echo "$dist is not a Pond 1 export (index.html loads nothing from /currents/_expo/)" >&2
+# and one built for another base would load nothing here
+if ! grep -q "src=\"/$page/_expo/" "$dist/index.html"; then
+	echo "$dist is not a Pond export for /$page (index.html loads nothing from /$page/_expo/)" >&2
 	exit 1
 fi
 
