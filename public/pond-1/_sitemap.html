@@ -1,9 +1,10 @@
 <!DOCTYPE html><html  lang="en"><head><title data-rh="true"></title><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><title>Pond 1 · Mikey Lemmon</title><link rel="preload" as="font" type="font/woff2" href="/pond-1/assets/assets/fonts/josefin/josefin-slab.0566113769cabb8003128a7993183fcd.woff2" crossorigin="anonymous"/><link rel="preload" as="font" type="font/woff2" href="/pond-1/assets/assets/fonts/josefin/josefin-sans.4316a5aa6c074dfbfdcfb60023405316.woff2" crossorigin="anonymous"/><style id="menu-faces">@font-face { font-family: 'Josefin Slab'; src: url('/pond-1/assets/assets/fonts/josefin/josefin-slab.0566113769cabb8003128a7993183fcd.woff2') format('woff2'); font-weight: 100 700; font-display: block; }
 @font-face { font-family: 'Josefin Sans'; src: url('/pond-1/assets/assets/fonts/josefin/josefin-sans.4316a5aa6c074dfbfdcfb60023405316.woff2') format('woff2'); font-weight: 100 700; font-display: block; }</style><style id="expo-reset">#root,body,html{height:100%}body{overflow:hidden}#root{display:flex}</style><style>
 html, body { background-color: #000; }
-/* ALEF-352: on an iPhone the image runs under the browser's bottom controls, by how far the largest
-   viewport (the controls retracted) reaches past the smallest, the initial containing block; text stays
-   above them (`TitleMenu`). 0 where they never cover the page (a desktop, the kiosk). */
+/* ALEF-352: on an iPhone the image runs under the browser's bottom controls, text staying above them
+   (`TitleMenu`). The head's script sets how far (`pondUnder`); without script, how far the largest
+   viewport reaches past the smallest, which falls short of the screen's foot. 0 where the controls never
+   cover the page (a desktop, the kiosk). */
 :root { --pond-under: 0px; }
 @supports (-webkit-touch-callout: none) and (height: 100lvh) {
 	:root { --pond-under: calc(100lvh - 100svh); }
@@ -25,7 +26,18 @@ html, body { background-color: #000; }
 /* ALEF-265 ?kiosk=1: no cursor, and none of the menu's text the export renders */
 html.kiosk, html.kiosk * { cursor: none !important; }
 html.kiosk #pond-menu { display: none; }
-</style><script>if (/[?&]kiosk=1(&|$)/.test(location.search)) document.documentElement.classList.add('kiosk');</script><style id="react-native-stylesheet">[stylesheet-group="0"]{}
+</style><script>if (/[?&]kiosk=1(&|$)/.test(location.search)) document.documentElement.classList.add('kiosk');</script><script>(function () {
+	if (!/iPhone/.test(navigator.userAgent)) return;
+	var fit = function () {
+		var a = screen.width, b = screen.height;
+		var side = innerWidth > innerHeight ? Math.min(a, b) : Math.max(a, b);
+		var under = Math.min(240, Math.max(0, side - innerHeight)) || 0;
+		document.documentElement.style.setProperty('--pond-under', under + 'px');
+	};
+	fit();
+	addEventListener('resize', fit);
+	addEventListener('orientationchange', fit);
+})();</script><style id="react-native-stylesheet">[stylesheet-group="0"]{}
 body{margin:0;}
 button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0;}
 html{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,0);}
@@ -460,5 +472,5 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 	if (!navigator.gpu) return show();
 	navigator.gpu.requestAdapter().then(function (a) { if (!a) show(); }, show);
 })();
-</script><div id="root"><div class="css-g5y9jx r-13awgt0"></div></div><script src="/pond-1/_expo/static/js/web/entry-c9c8e09ff7c313abee85d68402aba330.js" defer></script>
+</script><div id="root"><div class="css-g5y9jx r-13awgt0"></div></div><script src="/pond-1/_expo/static/js/web/entry-a94be3fa10f863f470bc6d647ed6d35d.js" defer></script>
 </body></html>
